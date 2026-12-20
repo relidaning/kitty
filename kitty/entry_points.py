@@ -145,6 +145,20 @@ def main() -> None:
     if getattr(sys, 'frozen', False) and (ext_dir := getattr(sys, 'kitty_run_data', {}).get('extensions_dir')):
         setup_openssl_environment(ext_dir)
     first_arg = '' if len(sys.argv) < 2 else sys.argv[1]
+    if first_arg in ('--resume', '--restore', '--resotre', '--record', '--rename'):
+        if first_arg == '--rename' and len(sys.argv) >= 3:
+            sys.argv[2:] = [' '.join(sys.argv[2:])]
+        elif first_arg == '--rename' or len(sys.argv) != 2:
+            raise SystemExit('Usage: kitty --resume | --record | --rename NAME')
+        import runpy
+
+        from kitty.constants import config_dir
+
+        picker = os.path.join(config_dir, 'pick_session.py')
+        if not os.path.isfile(picker):
+            raise SystemExit(f'Session picker missing: {picker}')
+        runpy.run_path(picker, run_name='__main__')
+        return
     func = entry_points.get(first_arg)
     if func is None:
         if first_arg.startswith('+'):

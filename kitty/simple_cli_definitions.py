@@ -439,6 +439,21 @@ use :code:`open -a kitty.app -n` instead.
 Path to a log file to store STDOUT/STDERR when using :option:`--detach`
 
 
+--record
+type=bool-set
+Start a new manual record of this terminal group. Run this option alone.
+
+
+--rename
+Rename this terminal group's current manual record. All following words form the name.
+
+
+--resume --restore --resotre
+type=bool-set
+Choose a saved terminal layout using pick_session.py in the kitty configuration
+directory. Run this option alone in a terminal.
+
+
 --session
 completion=type:file ext:session,kitty-session,kitty_session relative:conf group:"Session files"
 Path to a file containing the startup :italic:`session` (tabs, windows, layout,

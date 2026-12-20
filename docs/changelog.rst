@@ -233,6 +233,10 @@ Detailed list of changes
 - A new option :opt:`ime_preedit_style` to control how the pre-edit text of
   input methods and dictation is styled (:iss:`10739`)
 
+- Run :code:`kitty --resume` or :code:`kitty --restore` to reopen a saved terminal group.
+  Use :code:`kitty --record` and :code:`kitty --rename NAME` to save and name groups.
+  Multi-word names can be supplied without quotes.
+
 - :opt:`cursor_trail_start_threshold`: Add a ``prompt`` keyword to show the
   cursor trail only for movement at the shell prompt (:iss:`8147`)
 
